@@ -1,13 +1,17 @@
 # chunkundo.nvim
 
+[日本語](README.ja.md)
+
 [![Tests](https://github.com/kako-jun/chunkundo.nvim/actions/workflows/test.yml/badge.svg)](https://github.com/kako-jun/chunkundo.nvim/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-
-[日本語](README.ja.md)
 
 <p>
   <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-b70c5132&format=image&theme=github" alt="Visitors" align="middle"></a>
   <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-b70c5132&format=image" alt="Welcome" align="middle"></a>
+</p>
+
+<p>
+  <a href="https://idle-agent-hub.llll-ll.com/"><img src="https://idle-agent-hub.llll-ll.com/badge/navy.webp" width="160" alt="Spare tokens? (idle-agent-hub)"></a>
 </p>
 
 Batch consecutive edits into single undo units for Neovim.
@@ -15,30 +19,6 @@ Batch consecutive edits into single undo units for Neovim.
 > *accidentally presses u* "Hey Chunk, calm down!" - The Goonies
 
 <!-- TODO: Add demo gif to assets/ -->
-
-## The Problem
-
-By default, Neovim treats **an entire insert session as one undo unit**. Type 10 lines, press Esc, then undo - everything disappears at once:
-
-```
-Type: (many lines of code...)
-Esc
-u → ALL GONE! Your work... destroyed in one keystroke.
-```
-
-Just like Chunk from The Goonies who accidentally ruins everything, one careless `u` can wipe out your progress.
-
-## The Solution
-
-chunkundo.nvim **breaks your insert session into smaller chunks** by time and word boundaries. Even in a long editing session, you can undo incrementally:
-
-```
-Type: function hello()   (pause 300ms)   print("world")   (pause)   end
-Undo: end → print("world") → function hello()
-      ↑ Undo step by step, not all at once!
-```
-
-**No similar plugin exists for Neovim.** This is a unique solution powered by [chillout.nvim](https://github.com/kako-jun/chillout.nvim)'s debounce, throttle, and batch functions.
 
 ## Features
 
@@ -99,6 +79,30 @@ require("chunkundo").setup({
 ```
 
 That's it! Now your edits are automatically chunked.
+
+## The Problem
+
+By default, Neovim treats **an entire insert session as one undo unit**. Type 10 lines, press Esc, then undo - everything disappears at once:
+
+```
+Type: (many lines of code...)
+Esc
+u → ALL GONE! Your work... destroyed in one keystroke.
+```
+
+Just like Chunk from The Goonies who accidentally ruins everything, one careless `u` can wipe out your progress.
+
+## The Solution
+
+chunkundo.nvim **breaks your insert session into smaller chunks** by time and word boundaries. Even in a long editing session, you can undo incrementally:
+
+```
+Type: function hello()   (pause 300ms)   print("world")   (pause)   end
+Undo: end → print("world") → function hello()
+      ↑ Undo step by step, not all at once!
+```
+
+**No similar plugin exists for Neovim.** This is a unique solution powered by [chillout.nvim](https://github.com/kako-jun/chillout.nvim)'s debounce, throttle, and batch functions.
 
 ## Commands
 
@@ -224,10 +228,23 @@ nvim -u demo/init.lua
 
 The demo will find chillout.nvim automatically if installed via lazy.nvim or packer. Otherwise, clone it to the same parent directory.
 
+## Documentation
+
+- [Help file](doc/chunkundo.txt) (`:help chunkundo`)
+
 ## Contributing
 
-Issues and PRs welcome.
+Issues and pull requests are welcome. Contributions are under the MIT License.
+
+## Author
+
+kako-jun
+
+- https://llll-ll.com
+- https://github.com/kako-jun
 
 ## License
 
-[MIT](LICENSE)
+MIT License. See [LICENSE](LICENSE).
+
+Third-party materials (code, fonts, images, data) remain under their own licenses.

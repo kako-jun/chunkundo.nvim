@@ -1,5 +1,7 @@
 # chunkundo.nvim
 
+[English](README.md)
+
 [![Tests](https://github.com/kako-jun/chunkundo.nvim/actions/workflows/test.yml/badge.svg)](https://github.com/kako-jun/chunkundo.nvim/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -8,35 +10,15 @@
   <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-b70c5132&format=image" alt="Welcome" align="middle"></a>
 </p>
 
+<p>
+  <a href="https://idle-agent-hub.llll-ll.com/"><img src="https://idle-agent-hub.llll-ll.com/badge/navy.webp" width="160" alt="Spare tokens? (idle-agent-hub)"></a>
+</p>
+
 連続した編集を1つのundoにまとめる Neovim プラグイン。
 
 > *うっかりuを押してしまう* "Hey Chunk, calm down!" - グーニーズ
 
 <!-- TODO: Add demo gif to assets/ -->
-
-## 問題
-
-Neovimのデフォルトでは、**インサートセッション全体が1つのundo単位**になる。10行入力してEscを押した後にundoすると、全部が一瞬で消える：
-
-```
-入力: (何行ものコード...)
-Esc
-u → 全部消えた！積み上げた成果が一瞬で台無しに。
-```
-
-映画「グーニーズ」のチャンクがうっかり全てを台無しにするように、不用意な`u`一発であなたの作業が吹き飛ぶ。
-
-## 解決策
-
-chunkundo.nvim は**インサートセッションを時間と単語境界で分割**する。長い編集中でも、段階的にundoできる：
-
-```
-入力: function hello()   (300ms休止)   print("world")   (休止)   end
-undo: end → print("world") → function hello()
-      ↑ 一気にではなく、段階的にundo！
-```
-
-**Neovimに同様のプラグインは存在しない。** [chillout.nvim](https://github.com/kako-jun/chillout.nvim) の debounce/throttle/batch 関数で実現したユニークなソリューション。
 
 ## 特徴
 
@@ -97,6 +79,30 @@ require("chunkundo").setup({
 ```
 
 これだけ！編集が自動的にまとめられる。
+
+## 問題
+
+Neovimのデフォルトでは、**インサートセッション全体が1つのundo単位**になる。10行入力してEscを押した後にundoすると、全部が一瞬で消える：
+
+```
+入力: (何行ものコード...)
+Esc
+u → 全部消えた！積み上げた成果が一瞬で台無しに。
+```
+
+映画「グーニーズ」のチャンクがうっかり全てを台無しにするように、不用意な`u`一発であなたの作業が吹き飛ぶ。
+
+## 解決策
+
+chunkundo.nvim は**インサートセッションを時間と単語境界で分割**する。長い編集中でも、段階的にundoできる：
+
+```
+入力: function hello()   (300ms休止)   print("world")   (休止)   end
+undo: end → print("world") → function hello()
+      ↑ 一気にではなく、段階的にundo！
+```
+
+**Neovimに同様のプラグインは存在しない。** [chillout.nvim](https://github.com/kako-jun/chillout.nvim) の debounce/throttle/batch 関数で実現したユニークなソリューション。
 
 ## コマンド
 
@@ -222,10 +228,23 @@ nvim -u demo/init.lua
 
 lazy.nvimやpackerでchillout.nvimをインストール済みなら自動検出します。未インストールなら同じ親ディレクトリにクローンしてください。
 
+## ドキュメント
+
+- [ヘルプファイル](doc/chunkundo.txt)（`:help chunkundo`）
+
 ## コントリビュート
 
-Issue や PR を歓迎します。
+Issue や Pull Request を歓迎します。コントリビュートされた内容は MIT License で提供されます。
+
+## 作者
+
+kako-jun
+
+- https://llll-ll.com
+- https://github.com/kako-jun
 
 ## ライセンス
 
-[MIT](LICENSE)
+MIT License。詳細は [LICENSE](LICENSE) を参照してください。
+
+サードパーティの素材（コード・フォント・画像・データ）は、それぞれのライセンスに従います。
