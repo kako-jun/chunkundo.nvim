@@ -5,7 +5,7 @@
 
 <p>
   <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-b70c5132&format=image&theme=github" alt="Visitors" align="middle"></a>
-  <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-d9b5e8a5&format=image" alt="Welcome" align="middle"></a>
+  <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-b70c5132&format=image" alt="Welcome" align="middle"></a>
 </p>
 
 連続した編集を1つのundoにまとめる Neovim プラグイン。
