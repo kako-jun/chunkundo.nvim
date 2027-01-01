@@ -5,6 +5,11 @@
 
 [日本語](README.ja.md)
 
+<p>
+  <a href="https://nostalgic.llll-ll.com"><img src="https://api.nostalgic.llll-ll.com/visit?action=increment&id=github-b70c5132&format=image&theme=github" alt="Visitors" align="middle"></a>
+  <a href="https://nostalgic.llll-ll.com/yokoso"><img src="https://api.nostalgic.llll-ll.com/yokoso?action=get&id=github-b70c5132&format=image" alt="Welcome" align="middle"></a>
+</p>
+
 Batch consecutive edits into single undo units for Neovim.
 
 > *accidentally presses u* "Hey Chunk, calm down!" - The Goonies
